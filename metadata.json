@@ -1,0 +1,6 @@
+{
+  "name": "Inventory & Order Management System",
+  "description": "A simplified relational Inventory and Order Management System for tracking warehouses, stocks, customer registry, and sales order ledgers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # Relational Database Service
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: stockflow-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: stockflow_db
+      POSTGRES_USER: sql_admin_user
+      POSTGRES_PASSWORD: admin_secure_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Web Application Server
+  web-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: stockflow-web
+    restart: always
+    depends_on:
+      - postgres-db
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - SQL_HOST=postgres-db
+      - SQL_DB_NAME=stockflow_db
+      - SQL_USER=sql_admin_user
+      - SQL_PASSWORD=admin_secure_password
+      - SQL_ADMIN_USER=sql_admin_user
+      - SQL_ADMIN_PASSWORD=admin_secure_password
+      # Replace with your production live variables or secrets if needed
+      - APP_URL=http://localhost:3000
+    volumes:
+      - .:/usr/src/app
+
+volumes:
+  postgres_data:
